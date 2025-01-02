@@ -3,6 +3,7 @@ import {
   removeFromCart,
   calculateCartQuantity,
   updateQuantity,
+  updateDeliveryOption,
 } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
@@ -110,9 +111,11 @@ function deliveryOptionHTML(matchingProduct, cartItem) {
         ? " FREE"
         : `$${formatCurrency(deliveryOption.priceCents)} - ;`;
 
-    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
+    const isChecked = deliveryOption.id === cartItem.deliveryOptionsId;
 
-    html += ` <div class="delivery-option">
+    html += ` <div class="delivery-option js-delivery-option" data-product-id = "${
+      matchingProduct.id
+    }" data-delivery-option-id = "${deliveryOption.id}">
                   <input
                     type="radio" ${isChecked ? "checked" : ""}
                     class="delivery-option-input"
@@ -194,5 +197,12 @@ document.querySelectorAll(".js-save-link").forEach((link) => {
     quantityLabel.innerHTML = newQuantity;
 
     updateCartQautity();
+  });
+});
+
+document.querySelectorAll(".jss-delivery-option").forEach((element) => {
+  element.addEventListener("click", () => {
+    const { productId, deliveryOptionId } = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
   });
 });
