@@ -13,11 +13,7 @@ import {
   deliveryOptions,
   getDeliveryOption,
 } from "../../data/deliveryOptions.js";
-
-hello();
-const today = dayjs();
-const delieveryDate = today.add(7, "days");
-console.log(delieveryDate.format("dddd, MMMM D"));
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
   let cartSummaryHTML = "";
@@ -139,6 +135,8 @@ export function renderOrderSummary() {
       container.remove();
 
       updateCartQautity();
+
+      renderPaymentSummary();
     });
   });
 
@@ -199,6 +197,7 @@ export function renderOrderSummary() {
       const { productId, deliveryOptionId } = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 }
