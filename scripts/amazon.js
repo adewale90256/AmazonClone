@@ -65,7 +65,7 @@ const addedMessageTimeouts = {};
 
 function updateCartQautity() {
   cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
+    cartItem += cartItem.quantity;
   });
 
   const cartQuantity = calculateCartQuantity();
