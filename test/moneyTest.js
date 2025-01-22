@@ -1,6 +1,6 @@
 import { formatCurrency } from "../scripts/utils/money.js";
 
-console.log("test suite: formatCurrency");
+console.log("test suite: formatCurrence");
 
 console.log("convert cents into dollar");
 
